@@ -1,0 +1,152 @@
+/* Site-wide background grid: 32px step, #E2E2E2 lines */
+
+:root {
+  --site-grid-line: #e2e2e2;
+  --site-grid-step: 32px;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  background-color: #fff;
+  background-image:
+    linear-gradient(to right, var(--site-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--site-grid-line) 1px, transparent 1px);
+  background-size: var(--site-grid-step) var(--site-grid-step);
+  /* Левый верхний угол вьюпорта = начало сетки; контент выравнивается по тем же линиям */
+  background-position: left top;
+}
+
+/*
+ * Синяя 12-колоночная сетка: --body-col-1-left = --body-margin.
+ * Округляем центрирующий отступ до шага фоновой сетки (без round() — только кратные 32px поля).
+ */
+@supports (width: round(nearest, 10px, 5px)) {
+  :root {
+    --body-margin: round(
+      nearest,
+      calc((100vw - var(--body-grid-width)) / 2),
+      var(--site-grid-step)
+    ) !important;
+  }
+}
+
+/*
+ * Акцентные направляющие Webflow (var(--color--accent--line)) — только в <main>.
+ * Учитываем модификаторы (.image, .vt-3 и т.д.): у них специфичность выше базового main .line-*.
+ */
+main .line-vertical-left,
+main .line-vertical-left.image,
+main .line-vertical-left.vt-3,
+main .line-vertical-left.align-bottom,
+main .line-vertical-right,
+main .line-vertical-right.image,
+main .line-vertical-right.align-bottom,
+main .line-horizontal-top,
+main .line-horizontal-top.icon-3,
+main .line-horizontal-top.logo,
+main .line-horizontal-top.motion-3-top,
+main .line-horizontal-bot,
+main .line-horizontal-bot.logo,
+main .strat-2-line-vertical-left,
+main .strat-2-line-vertical-left.image,
+main .strat-2-line-vertical-left.vt-3,
+main .strat-2-line-vertical-left.align-bottom,
+main .strat-1-hor1,
+main .strat-1-hor2,
+main .strat-1-ver1,
+main .strat-1-ver2,
+main .line-hor,
+main .opening-hor-top,
+main .opening-hor-bot,
+main .carousel-lines,
+main .carousel-hor2,
+main .type-0-hor1,
+main .type-0-hor4,
+main .type-1-ruler-line,
+main .type-1-progress-line,
+main .type-1-progress-line-ext-right,
+main .type-1-progress-line-ext-left,
+main .voice-0-hor1,
+main .voice-0-hor4,
+main .color-0-hor1,
+main .color-0-hor3,
+main .color-0-hor4,
+main .color-3-vert-1,
+main .color-3-vert-2,
+main .icon-0-hor1,
+main .icon-0-hor2,
+main .icon-0-hor4,
+main .icon-2-hor2,
+main .icon-3-hor2,
+main .image-0-hor1,
+main .image-0-hor4,
+main .image-0-ver1,
+main .motion-0-lines,
+main .motion-3-lines,
+main .motion-3-lines-hor {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Логотип: направляющая сетка в блоке .logo-initial */
+main .logo-initial .logo-initial-1,
+main .logo-initial .logo-initial-2,
+main .logo-initial .logo-initial-3,
+main .logo-initial .logo-initial-4,
+main .logo-initial .logo-initial-5,
+main .logo-initial .logo-initial-6,
+main .logo-initial .logo-initial-7,
+main .logo-initial .logo-initial-8,
+main .logo-initial .logo-initial-9,
+main .logo-initial .logo-initial-10,
+main .logo-initial .logo-initial-11 {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Сетка из border (strat-2), рамки motion-3 — не фоном, а границей */
+main .strat-2-grid-item {
+  border-color: transparent !important;
+  border-width: 0 !important;
+}
+
+main .motion-3-visuals {
+  border: none !important;
+}
+
+/* Направляющие героя (шапка) и вертикали strat-1 — оранжевый акцент */
+header.opening.strat .line-vertical-left,
+header.opening.strat .line-vertical-right,
+header.opening.strat .line-horizontal-top,
+header.opening.strat .line-horizontal-bot,
+header.opening.strat .strat-0-hor4,
+header.opening.strat .opening-hor-top,
+header.opening.strat .opening-hor-bot,
+header.opening.strat .line-hor {
+  background-color: #ff6700 !important;
+}
+
+.strat-1-ver1,
+.strat-1-ver2 {
+  background-color: #ff6700 !important;
+}
+
+/* Индикатор прокрутки слева и линии сетки у кнопки меню — тот же #FF6700 */
+.nav-scroll-indicator {
+  background-color: #ff6700 !important;
+}
+
+.nav-wrapper .tile-line,
+.menu .tile-line {
+  background-color: #ff6700 !important;
+}
+
+/* Вертикальная направляющая слева у колонки навигации (Webflow .nav-border-line) */
+.nav-border-line {
+  background-color: #ff6700 !important;
+}

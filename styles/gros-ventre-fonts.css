@@ -1,0 +1,54 @@
+@font-face {
+  font-family: "Gros Ventre Light";
+  src: url("../font/Gros%20Ventre%20Light.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Gros Ventre Bold";
+  src: url("../font/Gros%20Ventre%20Bold.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  font-family: "Gros Ventre Light", "Atlasgrotesk Web", Arial, sans-serif !important;
+}
+
+.p-large,
+.p,
+.ui-label,
+.annotation,
+.p-small {
+  font-family: "Gros Ventre Light", "Atlasgrotesk Web", Arial, sans-serif !important;
+}
+
+.title,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.nav-header,
+.button,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+blockquote,
+q,
+.tile-title,
+.type-1-heading,
+.type-2-heading,
+.type-5-heading,
+.image-heading,
+.heading-fill,
+.w-heading {
+  font-family: "Gros Ventre Bold", "Dbsharpgroteskvariable Vf", Arial, sans-serif !important;
+  font-variation-settings: normal !important;
+}
