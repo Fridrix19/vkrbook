@@ -266,7 +266,7 @@ html.w-mod-touch * {
   color: #fff;
   line-height: inherit;
   cursor: pointer;
-  background-color: #3898ec;
+  background-color: #090C9B;
   border: 0;
   border-radius: 0;
   padding: 9px 15px;
@@ -530,7 +530,7 @@ label {
 }
 
 .w-input:focus, .w-select:focus {
-  border-color: #3898ec;
+  border-color: #090C9B;
   outline: 0;
 }
 
@@ -2058,8 +2058,8 @@ textarea.w-input, textarea.w-select {
   --text--text-light: #1e1919;
   --color--identity--yellow: #fad24b;
   --color--identity--on-yellow: #684505;
-  --color--identity--on-blue: #283750;
-  --color--identity--blue: #b4c8e1;
+  --color--identity--on-blue: #F5F1ED;
+  --color--identity--blue: #090C9B;
   --color--identity--red: #fa551e;
   --color--identity--on-red: #4e0119;
   --color--accent--tangerine: #ff8c19;
@@ -2082,7 +2082,7 @@ textarea.w-input, textarea.w-select {
   --color--accent--vivid-vargas: #fad24b;
   --color--accent--canopy: #0f503c;
   --color--accent--azalea: #cd2f7b;
-  --accent--ui-accent: #0061fe;
+  --accent--ui-accent: #090C9B;
   --text--text-dark: white;
   --color--accent--zen: #14c8eb;
   --color--accent--ocean: #007891;
@@ -2090,9 +2090,9 @@ textarea.w-input, textarea.w-select {
   --color--accent--orchid: #c8aff0;
   --color--accent--plum: #78286e;
   --color--accent--pink: #ffafa5;
-  --color--accent--navy: #283750;
-  --color--accent--cloud: #b4c8e1;
-  --accent--tab: #0061fe;
+  --color--accent--navy: #090C9B;
+  --color--accent--cloud: #F5F1ED;
+  --accent--tab: #090C9B;
   --color--accent--rust: #be4b0a;
   --color--accent--coconut: #f7f5f2;
   --color--accent--sunset: #fa551e;
@@ -2195,16 +2195,16 @@ textarea.w-input, textarea.w-select {
 }
 
 .w-checkbox-input--inputType-custom.w--redirected-checked {
-  background-color: #3898ec;
+  background-color: #090C9B;
   background-image: url("../images/custom-checkbox-checkmark.589d534424.svg");
   background-position: 50%;
   background-repeat: no-repeat;
   background-size: cover;
-  border-color: #3898ec;
+  border-color: #090C9B;
 }
 
 .w-checkbox-input--inputType-custom.w--redirected-focus {
-  box-shadow: 0 0 3px 1px #3898ec;
+  box-shadow: 0 0 3px 1px #090C9B;
 }
 
 .w-users-usersignupverificationmessage {
@@ -11056,3 +11056,4 @@ body {
   font-style: normal;
   font-display: block;
 }
+

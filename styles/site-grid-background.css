@@ -5,6 +5,12 @@
   --site-grid-step: 32px;
 }
 
+@media (max-width: 991px) {
+  :root {
+    --site-grid-step: 16px;
+  }
+}
+
 html {
   min-height: 100%;
 }
@@ -149,4 +155,35 @@ header.opening.strat .line-hor {
 /* Вертикальная направляющая слева у колонки навигации (Webflow .nav-border-line) */
 .nav-border-line {
   background-color: #ff6700 !important;
+}
+
+/*
+ * Секции: без промежутков 24px между колонками сетки Webflow.
+ * Рабочая область — max-width + padding по --body-margin / --body-grid-width.
+ */
+.page-section-grid,
+.page-section-grid.dark {
+  grid-column-gap: 0 !important;
+  grid-row-gap: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  max-width: var(--body-grid-width, 1920px);
+  margin-inline: auto !important;
+  padding-right: var(--body-margin, 60px);
+  box-sizing: border-box;
+}
+
+.page-section-grid.dark.typography-widget-limiter {
+  max-width: 1440px !important;
+}
+
+/* У карусели strat-3 поля уже на .page-section — не дублировать на сетке */
+.page-section.strat-3 > .page-section-grid {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.page-section:not(.motion-1):has(> .page-section-grid) {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
 }
