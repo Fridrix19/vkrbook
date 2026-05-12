@@ -43,7 +43,11 @@
       { selector: ".strategy-visual-square", file: "Univend.png" },
       { selector: ".voice-tone-visual-container", file: "Visualstyle.png" },
       { selector: ".logo-visual-square", file: "odormlenie.png" },
-      { selector: ".typography-visual-square", file: "Typortaph.png" }
+      { selector: ".typography-visual-square", file: "Typortaph.png" },
+      { selector: ".iconography-visual-square", file: "micro.png" },
+      { selector: ".color-visual-square", file: "prod.png" },
+      { selector: ".imagery-visual-square", file: "postprod.png" },
+      { selector: ".motion-visual-container", file: "information.png" }
     ];
 
     items.forEach(function (item) {
@@ -60,6 +64,40 @@
         });
       });
     });
+  }
+
+  function applyTileTitles() {
+    var labels = {
+      tilecolor: "Продакшн",
+      tileimagery: "Постпродакшн",
+      tilemotion: "Информация"
+    };
+
+    Object.keys(labels).forEach(function (id) {
+      var tile = document.getElementById(id);
+      if (!tile) return;
+      var title = tile.querySelector(".tile-title");
+      if (title) title.innerHTML = labels[id];
+    });
+  }
+
+  function applyPageTitles() {
+    var path = (window.location.pathname || "").toLowerCase();
+    var pageTitle = "";
+
+    if (path.indexOf("/color.html") !== -1) pageTitle = "Продакшн";
+    if (path.indexOf("/imagery.html") !== -1) pageTitle = "Постпродакшн";
+    if (path.indexOf("/motion.html") !== -1) pageTitle = "Информация";
+    if (!pageTitle) return;
+
+    var openingTitle = document.querySelector(".opening .title-wrapper .tile-title");
+    if (openingTitle) openingTitle.innerHTML = pageTitle;
+
+    var navPageTitle = document.querySelector(".nav-page-title");
+    if (navPageTitle) navPageTitle.textContent = pageTitle;
+
+    var homeLogoText = document.querySelector(".home-logo.home-logo-text");
+    if (homeLogoText) homeLogoText.textContent = pageTitle;
   }
 
   function ensureDefsRoot() {
@@ -104,6 +142,8 @@
     if (!tiles.length) return;
     ensureStyle();
     applyTileBrandImages();
+    applyTileTitles();
+    applyPageTitles();
     var defsRoot = ensureDefsRoot();
     var defs = defsRoot.querySelector("defs");
 
